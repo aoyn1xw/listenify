@@ -1,8 +1,8 @@
-# listenify.github.io
+# listenify
 
 The Listenify website. It is a React and TypeScript app built with Vite.
 
-Live site: https://dylans2010.github.io/listenify.github.io/
+Live site: https://dylans2010.github.io/listenify/
 
 ## Develop
 
