@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { asset, GITHUB_URL, LATEST_RELEASE_URL } from '../assets'
+import { asset, GITHUB_URL } from '../assets'
 
 const links = [
   { href: '#features', label: 'Features' },
@@ -48,12 +48,7 @@ export default function Header() {
               />
             </svg>
           </a>
-          <a
-            className="btn btn-small btn-primary"
-            href={LATEST_RELEASE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className="btn btn-small btn-primary" href="#download">
             Get Listenify
           </a>
           <button

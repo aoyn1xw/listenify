@@ -1,4 +1,4 @@
-import { asset, GITHUB_URL, LATEST_RELEASE_URL } from '../assets'
+import { asset, IOS_DOWNLOAD_URL } from '../assets'
 
 export default function Hero() {
   return (
@@ -19,12 +19,7 @@ export default function Hero() {
             going. It runs on your device, respects your privacy, and stays out of your way.
           </p>
           <div className="hero-actions">
-            <a
-              className="btn btn-primary"
-              href={LATEST_RELEASE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a className="btn btn-primary" href={IOS_DOWNLOAD_URL} download rel="noopener">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <path
                   fill="none"
@@ -37,8 +32,8 @@ export default function Hero() {
               </svg>
               Download for iPhone
             </a>
-            <a className="btn btn-ghost" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-              View source
+            <a className="btn btn-ghost" href="#download">
+              Download for Mac
             </a>
           </div>
           <ul className="hero-points">
