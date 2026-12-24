@@ -12,8 +12,6 @@
   --crimson: #ff5a65;
   --orange: #f7a53a;
   --radius: 22px;
-  --radius-small: 14px;
-  --max: 1140px;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -57,7 +55,7 @@ code {
 
 .wrap {
   width: 100%;
-  max-width: var(--max);
+  max-width: 1140px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -140,7 +138,7 @@ code {
   height: 2px;
   border-radius: 2px;
   background: var(--text);
-  transition: transform 0.25s ease, top 0.25s ease, opacity 0.2s ease;
+  transition: transform 0.25s ease, top 0.25s ease;
 }
 .menu-btn span:first-child { top: 15px; }
 .menu-btn span:last-child { top: 23px; }
@@ -580,7 +578,7 @@ h2 {
   height: 16px;
   flex: none;
   border-radius: 50%;
-  background: rgba(107, 76, 255, 0.35);
+  background-color: rgba(107, 76, 255, 0.35);
   border: 1px solid rgba(154, 134, 255, 0.6);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");
   background-size: 10px;
