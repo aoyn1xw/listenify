@@ -6,6 +6,7 @@ import {
   SITE_URL,
   VERSION,
 } from '../assets'
+import Seller from './Seller'
 
 export default function Download() {
   return (
@@ -25,8 +26,8 @@ export default function Download() {
             <img src={asset('icon.png')} alt="" width={72} height={72} className="platform-icon" />
             <h3>iPhone &amp; iPad</h3>
             <p>
-              The full Listenify app for iOS. The file is signed with a development profile, so
-              install it with a sideloading tool on a registered device.
+              The full Listenify app for iOS. Download the .ipa, then sign and install it with
+              your own certificate using the short guide below.
             </p>
             <ul className="requirements">
               <li>
@@ -99,6 +100,8 @@ export default function Download() {
             <span className="platform-file">Listenify-{VERSION}-macOS.zip</span>
           </article>
         </div>
+
+        <Seller />
 
         <div className="download-foot reveal">
           <a className="btn btn-ghost" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">

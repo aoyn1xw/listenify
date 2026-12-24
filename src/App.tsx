@@ -32,18 +32,8 @@ export default function App() {
       reveals.forEach((el) => el.classList.add('in'))
     }
 
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('.card'))
-    const onMove = (event: PointerEvent) => {
-      const card = event.currentTarget as HTMLElement
-      const rect = card.getBoundingClientRect()
-      card.style.setProperty('--mx', `${event.clientX - rect.left}px`)
-      card.style.setProperty('--my', `${event.clientY - rect.top}px`)
-    }
-    cards.forEach((card) => card.addEventListener('pointermove', onMove))
-
     return () => {
       observer?.disconnect()
-      cards.forEach((card) => card.removeEventListener('pointermove', onMove))
     }
   }, [])
 

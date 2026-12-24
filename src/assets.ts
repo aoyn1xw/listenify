@@ -6,7 +6,8 @@ export const SITE_URL = 'https://dylans2010.github.io/listenify/'
 
 export const VERSION = '2.0.2'
 
-// Direct download links to the GitHub release assets, not the release pages.
 const DOWNLOAD_BASE = `${GITHUB_URL}/releases/download/v${VERSION}`
 export const IOS_DOWNLOAD_URL = `${DOWNLOAD_BASE}/Listenify-${VERSION}.ipa`
 export const MAC_DOWNLOAD_URL = `${DOWNLOAD_BASE}/Listenify-${VERSION}-macOS.zip`
+
+export const CERTIFICATE_URL = 'https://dxsign.cc/purchase?register=1'

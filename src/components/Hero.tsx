@@ -3,7 +3,6 @@ import { asset, IOS_DOWNLOAD_URL } from '../assets'
 export default function Hero() {
   return (
     <section className="hero" id="top">
-      <div className="aurora" aria-hidden="true"></div>
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <span className="eyebrow">
@@ -12,7 +11,7 @@ export default function Hero() {
           <h1>
             Music.
             <br />
-            <span className="grad">Without limits.</span>
+            <span className="accent-text">Without limits.</span>
           </h1>
           <p className="lede">
             Listenify plays your library, finds what you meant to search for, and keeps the music
