@@ -135,7 +135,11 @@ test('both routes fit every required viewport and icon previews are keyboard usa
           sources: pageOverflow > 0 ? [...document.body.querySelectorAll('*')]
             .filter(element => element.getBoundingClientRect().right > viewport + 0.25)
             .slice(0, 10)
-            .map(element => ({ tag: element.tagName, class: element.getAttribute('class') })) : [],
+            .map(element => ({
+              element: element.tagName,
+              parent: element.parentElement?.className,
+              right: Math.round(element.getBoundingClientRect().right),
+            })) : [],
           elements: [...document.querySelectorAll('main :is(h1, h2, h3, a, button, .hero-preview)')]
             .filter(element => element.getClientRects().length > 0)
             .filter(element => {
