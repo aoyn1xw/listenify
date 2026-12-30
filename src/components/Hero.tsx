@@ -1,12 +1,14 @@
-import { asset, IOS_DOWNLOAD_URL } from '../assets'
+import { asset, IOS_DOWNLOAD_URL, VERSION } from '../assets'
 
 export default function Hero() {
   return (
     <section className="hero" id="top">
+      <div className="hero-glow" aria-hidden="true"></div>
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <span className="eyebrow">
-            <span className="pulse-dot"></span> iPhone, iPad &amp; Mac · Version 2.0.2
+            <span className="pulse-dot"></span>
+            iPhone, iPad &amp; Mac · Version {VERSION}
           </span>
           <h1>
             Music.

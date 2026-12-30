@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { asset, GITHUB_URL } from '../assets'
+import { PORTAL_HREF } from '../lib/routes'
 
 const links = [
   { href: '#features', label: 'Features' },
   { href: '#icons', label: 'Icons' },
   { href: '#privacy', label: 'Privacy' },
+  { href: '#plans', label: 'Plans' },
   { href: '#download', label: 'Download' },
 ]
 
@@ -32,6 +34,7 @@ export default function Header() {
               {link.label}
             </a>
           ))}
+          <a href={PORTAL_HREF}>Claim code</a>
         </nav>
         <div className="header-actions">
           <a
@@ -69,6 +72,9 @@ export default function Header() {
             {link.label}
           </a>
         ))}
+        <a href={PORTAL_HREF} onClick={() => setMenuOpen(false)}>
+          Claim Purchase Code
+        </a>
         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
           GitHub
         </a>

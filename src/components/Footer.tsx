@@ -1,4 +1,5 @@
-import { asset, GITHUB_URL, IOS_DOWNLOAD_URL, MAC_DOWNLOAD_URL, SITE_URL, WEBSITE_REPO_URL } from '../assets'
+import { asset, GITHUB_URL, IOS_DOWNLOAD_URL, MAC_DOWNLOAD_URL, PLAN_URL, RELEASES_URL, SITE_URL, WEBSITE_REPO_URL } from '../assets'
+import { PORTAL_HREF } from '../lib/routes'
 
 export default function Footer() {
   return (
@@ -14,6 +15,13 @@ export default function Footer() {
           </a>
           <a href={MAC_DOWNLOAD_URL} download rel="noopener">
             Download for Mac
+          </a>
+          <a href={PLAN_URL} target="_blank" rel="noopener noreferrer">
+            Purchase Paid Plans
+          </a>
+          <a href={PORTAL_HREF}>Claim Purchase Code</a>
+          <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">
+            Releases
           </a>
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
             GitHub
