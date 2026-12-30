@@ -1,115 +1,45 @@
-import {
-  asset,
-  GITHUB_URL,
-  IOS_DOWNLOAD_URL,
-  MAC_DOWNLOAD_URL,
-  SITE_URL,
-  VERSION,
-} from '../assets'
-import Seller from './Seller'
+import { CERTIFICATE_URL, release } from '../release'
 
 export default function Download() {
+  const { ios, mac } = release
+
   return (
-    <section className="section alt" id="download">
+    <section className="download-section" id="download" tabIndex={-1} aria-labelledby="download-title">
       <div className="wrap">
-        <div className="section-head reveal download-head">
-          <span className="kicker">Download</span>
-          <h2>Get Listenify</h2>
-          <p>
-            Version {VERSION} is ready for iPhone, iPad and Mac. Pick your device and the download
-            starts straight from GitHub.
-          </p>
+        <div className="section-intro download-intro">
+          <div>
+            <h2 id="download-title">Get Listenify.</h2>
+            <p>Choose your device for installation instructions and the GitHub download.</p>
+          </div>
+          <a className="text-link" href={release.notes}>Release notes for {release.version} <span aria-hidden="true">↗</span></a>
         </div>
-
-        <div className="platform-grid">
-          <article className="platform-card reveal">
-            <img src={asset('icon.png')} alt="" width={72} height={72} className="platform-icon" />
-            <h3>iPhone &amp; iPad</h3>
-            <p>
-              The full Listenify app for iOS. Download the .ipa, then sign and install it with
-              your own certificate using the short guide below.
-            </p>
-            <ul className="requirements">
-              <li>
-                <strong>Requires</strong> iOS 26 or later
-              </li>
-              <li>
-                <strong>Size</strong> about 70 MB
-              </li>
-            </ul>
-            <a
-              className="btn btn-primary platform-btn"
-              href={IOS_DOWNLOAD_URL}
-              download
-              rel="noopener"
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"
-                />
-              </svg>
-              Download .ipa
-            </a>
-            <span className="platform-file">Listenify-{VERSION}.ipa</span>
+        <nav className="platform-nav" aria-label="Installation by device">
+          <a className="text-link" href={`#${ios.anchor}`}>iPhone &amp; iPad</a>
+          <a className="text-link" href={`#${mac.anchor}`}>Mac</a>
+        </nav>
+        <div className="platforms">
+          <article id={ios.anchor} tabIndex={-1} aria-labelledby="ios-title">
+            <h3 id="ios-title">iPhone &amp; iPad</h3>
+            <p className="platform-meta">{ios.minimum} · IPA · {ios.sizeMb} MB</p>
+            <h4>Before you download</h4>
+            <p>This GitHub package requires signing before you can install it.</p>
+            <ol>
+              <li>Have a compatible signing certificate and provisioning profile ready.</li>
+              <li>Download the IPA, then sign and install it using your signing tool’s instructions.</li>
+            </ol>
+            <p className="provider-link"><a href={CERTIFICATE_URL}>DxSign</a> is a third-party signing certificate provider.</p>
+            <a className="button button-download" href={ios.url}>Download iPhone &amp; iPad IPA <span aria-hidden="true">↓</span></a>
+            <p className="filename">{ios.fileName}</p>
           </article>
-
-          <article className="platform-card reveal">
-            <img
-              src={asset('icon-dark.png')}
-              alt=""
-              width={72}
-              height={72}
-              className="platform-icon"
-            />
-            <h3>Mac</h3>
-            <p>
-              The Listenify Mac app. Unzip it, move Listenify to Applications, then open it. The
-              build is not notarized, so use Open Anyway in macOS if the system asks.
-            </p>
-            <ul className="requirements">
-              <li>
-                <strong>Requires</strong> macOS 26 or later
-              </li>
-              <li>
-                <strong>Format</strong> .zip with the .app inside
-              </li>
-            </ul>
-            <a
-              className="btn btn-primary platform-btn"
-              href={MAC_DOWNLOAD_URL}
-              download
-              rel="noopener"
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"
-                />
-              </svg>
-              Download for Mac
-            </a>
-            <span className="platform-file">Listenify-{VERSION}-macOS.zip</span>
+          <article id={mac.anchor} tabIndex={-1} aria-labelledby="mac-title">
+            <h3 id="mac-title">Mac</h3>
+            <p className="platform-meta">{mac.minimum} · ZIP · {mac.sizeMb} MB</p>
+            <h4>Install on your Mac</h4>
+            <p>Download and unzip the archive, then move Listenify to Applications.</p>
+            <p>If macOS reports a problem opening it, check the release notes or contact the maintainer before proceeding.</p>
+            <a className="button button-download" href={mac.url}>Download Mac ZIP <span aria-hidden="true">↓</span></a>
+            <p className="filename">{mac.fileName}</p>
           </article>
-        </div>
-
-        <Seller />
-
-        <div className="download-foot reveal">
-          <a className="btn btn-ghost" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-            Read the source on GitHub
-          </a>
-          <p>
-            Site: <a href={SITE_URL}>{SITE_URL}</a>
-          </p>
         </div>
       </div>
     </section>
