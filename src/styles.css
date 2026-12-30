@@ -1153,7 +1153,18 @@ h2 {
   letter-spacing: 0;
   margin-left: 3px;
 }
-.plan-desc { margin: 0 0 16px; color: #a3a3b4; font-size: 0.93rem; line-height: 1.6; }
+.plan-desc { margin: 0 0 10px; color: #a3a3b4; font-size: 0.93rem; line-height: 1.6; }
+.plan-devices {
+  margin: 0 0 16px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(179, 164, 255, 0.12);
+  border: 1px solid rgba(179, 164, 255, 0.24);
+  color: #cfc6ff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
 .plan-list { margin: 0 0 24px; font-size: 0.89rem; }
 .plan-card .platform-btn { margin-top: auto; }
 .plans-note {

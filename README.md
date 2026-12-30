@@ -26,7 +26,7 @@ The build also writes `docs/purchase-code/index.html` (with `../assets/` paths) 
 | Route | Content |
 |---|---|
 | `/` | Public product site: hero, features, icons, plans, privacy, download |
-| `/purchase-code/` | Claim portal: sign in with Listenify, connect Patreon, claim one activation code |
+| `/purchase-code/` | Claim portal: open a purchase link with a temporary key and show one activation code |
 
 On GitHub Pages the portal URL is `https://dylans2010.github.io/listenify/purchase-code/`.
 
@@ -50,10 +50,12 @@ The links live in `src/assets.ts`. Change the version there when a new release i
 - The Paid Plans section reads enabled paid plans straight from the PaidKit
   database (`public.pk_plans` and `public.pk_plan_features` / `public.pk_features`)
   over the Supabase REST API with the public anon key. It uses `name`,
-  `short_description`, `metadata.pricing.monthly_usd_cents` and the plan's
-  features. These tables have public read access by RLS. If the Supabase env
-  values are missing or the request fails, the section shows a bundled copy of
-  the current plans in `src/components/Plans.tsx`.
+  `short_description`, `metadata.pricing.monthly_usd_cents`, `max_devices` and
+  the plan's features. These tables have public read access by RLS. PaidKit also
+  serves `GET /functions/v1/pk-api/v1/plans`, but that route sends no browser
+  CORS header, so the static site reads the same public tables over REST. If the
+  Supabase env values are missing or the request fails, the section shows a
+  bundled copy of the current plans in `src/components/Plans.tsx`.
 - The claim portal is in `src/components/PurchaseCode.tsx` with logic in
   `src/lib/` (`fulfillment.ts` PaidKit API client, `config.ts` public config,
   `routes.ts`, and `mock.ts` for local preview only).
@@ -95,10 +97,11 @@ with this flag, and it is not present in a production build.
 ### Backend contract
 
 The portal calls PaidKit Edge Functions `pk-fulfillment-claim` and
-`pk-fulfillment-replace` with the temporary key in the request body (no
-Auth0 bearer token). Those fulfillment endpoints and the temporary-key issuer
-are **not deployed yet**. The proposed backend patch, decisions needed and
-rollout order are in `handoff/backend/README.md`.
+`pk-fulfillment-replace` with the temporary key in the request body. There is no
+Authorization header, no Auth0 sign-in, and no call to
+`POST /pk-api/v1/me/fulfillment/claim`. Those fulfillment endpoints and the
+temporary-key issuer are **not deployed yet**. The proposed backend patch,
+decisions needed and rollout order are in `handoff/backend/README.md`.
 
 ### Deployment checks
 

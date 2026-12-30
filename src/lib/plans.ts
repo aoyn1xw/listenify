@@ -4,6 +4,10 @@ import { backendConfigured, config } from './config'
  * Public plan catalog read from PaidKit's public schema (see the OpenTune repo,
  * PaidKit/supabase/migrations/20261230000000_paidkit_schema.sql).
  * RLS lets the anon key read only enabled, public plans and their features.
+ *
+ * PaidKit also serves the same catalog at GET /functions/v1/pk-api/v1/plans,
+ * but that route has no browser CORS header (API-Docs.md section 2/3), so the
+ * static website reads the same public tables over Supabase REST instead.
  */
 export interface PublicPlan {
   id: string
@@ -13,6 +17,7 @@ export interface PublicPlan {
   summary: string
   description: string
   highlights: string[]
+  maxDevices: number
   featured: boolean
   wide: boolean
 }
@@ -24,6 +29,7 @@ interface PlanRow {
   description: string | null
   is_free: boolean | null
   metadata: Record<string, unknown> | null
+  max_devices: number | null
 }
 
 interface PlanFeatureRow {
@@ -77,7 +83,7 @@ export async function fetchPublicPlans(signal: AbortSignal): Promise<PublicPlan[
 
   const [planRows, featureRows] = await Promise.all([
     rest<PlanRow[]>(
-      'pk_plans?select=id,name,short_description,description,is_free,metadata' +
+      'pk_plans?select=id,name,short_description,description,is_free,metadata,max_devices' +
         '&is_public=eq.true&is_enabled=eq.true&order=display_priority.asc',
       signal,
     ),
@@ -115,6 +121,7 @@ export async function fetchPublicPlans(signal: AbortSignal): Promise<PublicPlan[
       summary: row.short_description?.trim() || row.description?.trim() || '',
       description: row.description?.trim() || '',
       highlights: featuresByPlan.get(row.id) ?? [],
+      maxDevices: typeof row.max_devices === 'number' && row.max_devices > 0 ? row.max_devices : 0,
       featured: row.id === FEATURED_PLAN,
       wide: WIDE_PLANS.has(row.id),
     })

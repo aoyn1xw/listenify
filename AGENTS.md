@@ -33,6 +33,12 @@ Management app.
   redeems the code binds it. Extra device codes come from the plan allowance
   returned by the backend (`max_keys`, `remaining_claims`). Replace takes a
   `key_id` of an unused code only.
+- The plan catalog reads `public.pk_plans` (including `max_devices`) and
+  `public.pk_plan_features` over Supabase REST. The PaidKit `pk-api/v1/plans`
+  route has no browser CORS header, so do not call it from the page.
+- The portal uses the temporary-key exchange only
+  (`pk-fulfillment-claim` and `pk-fulfillment-replace`, no Authorization
+  header). Do not call `pk-api/v1/me/fulfillment/claim` or add Auth0.
 - Server is the authority for eligibility and issuance. The UI only shows server
   state; never fake success or show demo codes in production.
 - Preview mock mode is dev-only: gated by `import.meta.env.DEV` and

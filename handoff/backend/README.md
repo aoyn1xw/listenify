@@ -9,6 +9,12 @@ This folder is the backend patch the website needs from the OpenTune / PaidKit
 repository (read-only from this workspace). Nothing here has been applied to
 ListenifyPro. Do not deploy without Dylan's review and approval.
 
+Note: OpenTune now ships the versioned `pk-api/v1` API (see
+`API-Docs.md`). The website does not use its `POST /me/fulfillment/claim` route
+because that route needs an Auth0 user token. The portal uses the temporary-key
+exchange below instead. Those temp-key claim and replace routes are still
+missing from the deployed backend.
+
 ## Audited baseline (OpenTune `main` at handoff time)
 
 - Keys live in `pk_private.pk_license_keys`. Only HMAC-SHA256 digests

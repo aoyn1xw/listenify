@@ -5,8 +5,9 @@ import { backendConfigured, config } from './config'
  * See handoff/backend/README.md in this repository for the backend patch.
  *
  * The portal does not use Auth0. After a purchase, the buyer gets a link with a
- * short-lived temporary key. The portal sends that key to the backend and gets
- * the activation code back. All checks happen on the server.
+ * short-lived temporary key. The portal sends that key to pk-fulfillment-claim
+ * or pk-fulfillment-replace and gets the activation code back. Calls carry no
+ * Authorization header. All checks happen on the server.
  */
 
 export interface PlanInfo {
@@ -49,6 +50,7 @@ export interface FulfillmentClient {
 
 const ERROR_MESSAGES: Record<string, string> = {
   NOT_CONFIGURED: 'Purchase code claiming is not available on this site yet.',
+  BACKEND_UNAVAILABLE: 'The service is temporarily unavailable. Try again shortly.',
   RATE_LIMITED: 'Too many attempts. Wait a few minutes and try again.',
   INVALID_TEMP_KEY: 'This purchase link is not valid. Open the link from your purchase confirmation again.',
   TEMP_KEY_EXPIRED: 'This purchase link has expired. Open a fresh link from your purchase confirmation or contact support.',

@@ -98,9 +98,7 @@ export default function PurchaseCode() {
         if (!cancelled) setClaimed(result)
       } catch (error) {
         if (cancelled) return
-        const code = error instanceof Error && 'code' in error ? (error as { code?: string }).code : ''
-        if (code === 'NOT_CONFIGURED') setNotice({ tone: 'error', text: messageForError(error) })
-        else setNotice({ tone: 'error', text: messageForError(error) })
+        setNotice({ tone: 'error', text: messageForError(error) })
       } finally {
         if (!cancelled) {
           setBusy(null)

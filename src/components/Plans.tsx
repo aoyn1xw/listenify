@@ -14,6 +14,7 @@ const fallbackPlans: PublicPlan[] = [
     summary: 'Enjoy ad-free listening and more personalization.',
     description: '',
     highlights: ['Ad-free listening', 'Additional themes & icons'],
+    maxDevices: 1,
     featured: false,
     wide: false,
   },
@@ -25,6 +26,7 @@ const fallbackPlans: PublicPlan[] = [
     summary: 'Advanced customization and intelligent discovery.',
     description: '',
     highlights: ['All Plus benefits', 'Advanced StyleKit', 'Smart Shuffle & Song to Note', 'Advanced player layouts'],
+    maxDevices: 1,
     featured: false,
     wide: false,
   },
@@ -36,6 +38,7 @@ const fallbackPlans: PublicPlan[] = [
     summary: 'Advanced audio and intelligence tools.',
     description: '',
     highlights: ['All Pro benefits', 'Advanced AX DJ & Sing', 'Advanced Audio Experience', 'Advanced Rewind statistics'],
+    maxDevices: 2,
     featured: true,
     wide: false,
   },
@@ -47,6 +50,7 @@ const fallbackPlans: PublicPlan[] = [
     summary: 'Cloud storage, backups and device sync.',
     description: '',
     highlights: ['All Premium benefits', 'Extended cloud storage', 'Advanced cloud backups', 'Advanced device sync'],
+    maxDevices: 5,
     featured: false,
     wide: true,
   },
@@ -58,6 +62,7 @@ const fallbackPlans: PublicPlan[] = [
     summary: 'Everything Listenify offers.',
     description: '',
     highlights: ['All Unlimited benefits', 'Exclusive themes, icons & transitions', 'Early access to eligible features', 'Priority support'],
+    maxDevices: 10,
     featured: false,
     wide: true,
   },
@@ -125,6 +130,11 @@ export default function Plans() {
                 )}
               </header>
               {plan.summary && <p className="plan-desc">{plan.summary}</p>}
+              {plan.maxDevices > 0 && (
+                <p className="plan-devices">
+                  Up to {plan.maxDevices} {plan.maxDevices === 1 ? 'device' : 'devices'}
+                </p>
+              )}
               {plan.highlights.length > 0 && (
                 <ul className="ticks plan-list">
                   {plan.highlights.map((item) => (
@@ -153,8 +163,8 @@ export default function Plans() {
           <div>
             <h3>Already bought a paid plan?</h3>
             <p>
-              Sign in, connect your Patreon membership, and claim your activation code. Then redeem
-              the code in the Listenify app.
+              Open the purchase link from your confirmation. It shows your activation code there.
+              Then redeem the code in the Listenify app.
             </p>
           </div>
           <a className="btn btn-primary" href={PORTAL_HREF}>
