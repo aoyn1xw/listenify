@@ -20,7 +20,7 @@ Playwright tests the Pages subpath and starts a second Vite server for the devel
 
 The shared CSS tokens define color, type, spacing, focus and controls. The landing page uses section components and local, right-sized image assets. The portal loads its own component and styles on demand.
 
-Listenify’s native app icons are kept as source PNGs and served to the website as WebP. The Now Playing concept uses fictional track metadata and original cover artwork. The built-in image generation prompt was a square, text-free blue-hour photograph of a solitary mountain ridge reflected in an alpine lake, with slate-blue mist and subtle film grain. The optimized cover lives at `public/assets/after-the-ridge.webp`.
+Listenify’s native app icons are kept as source PNGs and served to the website as WebP. The Now Playing concept and searchable sample library use fictional track metadata and original cover artwork. The image generation prompts depict a basalt shoreline with silver-blue surf at dusk and a mountain ridge reflected in an alpine lake at blue hour. The responsive shoreline artwork lives at `public/assets/night-ferry.webp` and `public/assets/night-ferry-small.webp`. The ridge cover lives at `public/assets/after-the-ridge.webp`.
 
 Platform links use the artifacts pinned by upstream. Verify filenames, sizes and minimum OS versions against the release before changing them. [iPhone and iPad release](https://github.com/dylans2010/Opentune/releases/tag/v2.0.3) · [Mac release](https://github.com/dylans2010/Opentune/releases/tag/v2.0.2)
 

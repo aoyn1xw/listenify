@@ -119,8 +119,7 @@ export default function PurchaseCode({ initialTempKey }: { initialTempKey: strin
       <main className="wrap portal-main" id="main" tabIndex={-1}>
         <header className="portal-intro">
           <span className="portal-symbol"><Symbol name="key" size={27} /></span>
-          <p className="eyebrow">Purchase code</p>
-          <h1>Activate your plan.</h1>
+          <h1>Claim your purchase code.</h1>
           <p>Open the link from your purchase confirmation to get the code you’ll redeem in Listenify.</p>
         </header>
 

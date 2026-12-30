@@ -74,7 +74,6 @@ export default function Plans() {
       <div className="wrap">
         <header className="plans-heading">
           <div className="section-heading">
-            <p className="eyebrow">Paid plans</p>
             <h2 id="plans-title">Compare memberships.</h2>
             <p>Monthly prices and device limits from the Listenify plan catalog.</p>
           </div>

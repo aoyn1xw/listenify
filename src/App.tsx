@@ -17,8 +17,8 @@ export default function App() {
         <Features />
         <Privacy />
         <IconGallery />
-        <Plans />
         <Download />
+        <Plans />
       </main>
       <Footer />
     </>

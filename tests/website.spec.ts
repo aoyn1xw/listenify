@@ -19,7 +19,7 @@ test('Pages assets, plans, download links and internal destinations', async ({ p
   })
 
   await page.goto('./')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A better home for your music.')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your music. In your hands.')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://dylans2010.github.io/listenify/')
   expect((await page.request.get('./assets/listenify-social.jpg')).ok()).toBe(true)
   await expect(page.getByRole('figure').getByText(/Now Playing concept/)).toBeVisible()
@@ -59,6 +59,25 @@ test('Pages assets, plans, download links and internal destinations', async ({ p
   await page.getByRole('link', { name: 'Back to site' }).click()
   await expect(page).toHaveURL(/\/listenify\/$/)
   expect(errors).toEqual([])
+})
+
+test('sample library filters locally, handles empty results and restores keyboard focus', async ({ page }) => {
+  await page.goto('./#features')
+  const search = page.getByRole('searchbox', { name: 'Search the sample library' })
+  const tracks = page.getByRole('list', { name: 'Sample tracks' })
+  await expect(tracks.getByRole('listitem')).toHaveCount(3)
+  await search.fill('ferry static')
+  await expect(tracks.getByRole('listitem')).toHaveCount(1)
+  await expect(tracks).toContainText('Night Ferry')
+  await search.fill('no matching track')
+  await expect(page.getByRole('status')).toHaveText('0 tracks')
+  await expect(page.getByText('No matches. Try a track title or artist.')).toBeVisible()
+  await search.press('Tab')
+  await expect(page.getByRole('button', { name: 'Clear search' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(search).toBeFocused()
+  await expect(search).toHaveValue('')
+  await expect(tracks.getByRole('listitem')).toHaveCount(3)
 })
 
 test('mobile menu follows keyboard focus and the reduced-motion preference', async ({ page }) => {

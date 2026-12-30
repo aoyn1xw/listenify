@@ -1,62 +1,45 @@
 import { asset } from '../assets'
 import Symbol from './Symbol'
 
-const queue = [
-  { title: 'After the Ridge', artist: 'North Signal', duration: '4:28' },
-  { title: 'Night Ferry', artist: 'Static Harbour', duration: '3:51' },
-  { title: 'Low Current', artist: 'Glass Meridian', duration: '5:06' },
-]
-
 export default function Hero() {
   return (
     <section className="hero" id="top" tabIndex={-1} aria-labelledby="hero-title">
+      <picture className="hero-image">
+        <source media="(max-width: 700px)" srcSet={asset('night-ferry-small.webp')} />
+        <img src={asset('night-ferry.webp')} alt="" width={1440} height={960} fetchPriority="high" />
+      </picture>
       <div className="wrap hero-layout">
         <div className="hero-copy">
-          <p className="eyebrow hero-label"><Symbol name="library" size={17} /> Local music player</p>
-          <h1 id="hero-title">A better home<br className="hero-break" /> for your music.</h1>
-          <p className="hero-lede">Bring your own library. Find songs on your device, blend them with AutoMix, and follow the lyrics as you listen.</p>
+          <h1 id="hero-title">Your music.<br /> In your hands.</h1>
+          <p className="hero-lede">A local music player for iPhone, iPad and Mac. Bring your library, search on-device, and let AutoMix keep the music moving.</p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#download"><Symbol name="down" /> Download Listenify</a>
-            <a className="btn btn-ghost" href="#features">Explore features <Symbol name="arrow" size={17} /></a>
+            <a className="text-link" href="#features">Explore features <Symbol name="arrow" size={17} /></a>
           </div>
-          <p className="hero-platforms"><Symbol name="phone" size={16} /> iPhone &amp; iPad <span aria-hidden="true" /> <Symbol name="laptop" size={17} /> Mac</p>
         </div>
         <figure className="hero-preview">
           <div className="player" aria-hidden="true">
             <div className="player-header">
-              <div className="window-lights"><i /><i /><i /></div>
-              <span>Listenify</span><Symbol name="lyrics" size={15} />
+              <img src={asset('mark.webp')} alt="" width={19} height={19} />
+              <span>Now Playing</span>
+              <Symbol name="lyrics" size={16} />
             </div>
-            <div className="player-body">
-              <div className="player-art">
-                <img src={asset('after-the-ridge.webp')} alt="" width={768} height={768} fetchPriority="high" />
-              </div>
-              <div className="player-queue">
-                <p>Up next</p>
-                {queue.map((track, i) => (
-                  <div className={i === 0 ? 'queue-track queue-current' : 'queue-track'} key={track.title}>
-                    <span className={`queue-art queue-art-${i}`}>
-                      {i === 0 && <img src={asset('after-the-ridge.webp')} alt="" width={32} height={32} />}
-                    </span>
-                    <span><strong>{track.title}</strong><small>{track.artist}</small></span>
-                    <time>{track.duration}</time>
-                  </div>
-                ))}
-                <div className="queue-mix"><Symbol name="mix" size={16} /> AutoMix</div>
-              </div>
+            <img className="player-cover" src={asset('night-ferry-small.webp')} alt="" width={720} height={480} />
+            <div className="player-track">
+              <div><strong>Night Ferry</strong><small>Static Harbour</small></div>
+              <span className="player-play"><Symbol name="play" size={22} /></span>
             </div>
-            <div className="player-transport">
-              <div className="current-track"><strong>After the Ridge</strong><small>North Signal</small></div>
-              <div className="transport-controls">
-                <div><Symbol name="previous" size={14} /><span><Symbol name="play" size={17} /></span><Symbol name="next" size={14} /></div>
-                <div className="transport-progress"><small>1:42</small><i /><small>4:28</small></div>
-              </div>
-              <Symbol name="mix" size={18} />
-            </div>
+            <div className="player-progress"><span>1:42</span><i /><span>3:51</span></div>
           </div>
-          <figcaption>Now Playing concept <span aria-hidden="true">/</span> Illustrative library</figcaption>
+          <figcaption>Now Playing concept</figcaption>
         </figure>
       </div>
+      <nav className="hero-devices" aria-label="Platform installation">
+        <div className="wrap hero-device-links">
+          <a href="#install-ios"><Symbol name="phone" size={19} /> <span>iPhone &amp; iPad</span></a>
+          <a href="#install-mac"><Symbol name="laptop" size={20} /> <span>Mac</span></a>
+        </div>
+      </nav>
     </section>
   )
 }

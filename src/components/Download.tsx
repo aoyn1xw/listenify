@@ -6,7 +6,6 @@ export default function Download() {
     <section className="section download-section" id="download" tabIndex={-1} aria-labelledby="download-title">
       <div className="wrap">
         <header className="section-heading">
-          <p className="eyebrow">Downloads</p>
           <h2 id="download-title">Get Listenify.</h2>
           <p>Choose your device for installation instructions and the GitHub download.</p>
           <a className="text-link" href={RELEASES_URL}>All releases <Symbol name="external" size={16} /></a>

@@ -16,7 +16,6 @@ export default function IconGallery() {
     <section className="section" id="icons" tabIndex={-1} aria-labelledby="icons-title">
       <div className="wrap icons-layout">
         <header className="section-heading">
-          <p className="eyebrow">App icons</p>
           <h2 id="icons-title">Make it yours.</h2>
           <p>Preview a few of the app icons you can choose for your Home Screen.</p>
         </header>

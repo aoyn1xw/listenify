@@ -6,8 +6,7 @@ export default function Privacy() {
     <section className="section privacy-section" id="privacy" tabIndex={-1} aria-labelledby="privacy-title">
       <div className="wrap privacy-layout">
         <div>
-          <p className="eyebrow">Privacy</p>
-          <h2 id="privacy-title">Local by design.</h2>
+          <h2 id="privacy-title">Your library lives on your device.</h2>
           <p>Play your local library without creating an account. Listenify indexes local tracks on your device so you can search them offline.</p>
           <a className="text-link" href={GITHUB_URL}>Browse the app source <Symbol name="external" size={16} /></a>
         </div>
