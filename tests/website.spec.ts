@@ -156,7 +156,7 @@ test('production scrubs purchase keys on direct load and ships no development mo
   expect(exchanges).toEqual([])
   const assets = await readdir('docs/assets')
   for (const file of assets.filter(name => name.endsWith('.js'))) {
-    expect(await readFile(`docs/assets/${file}`, 'utf8')).not.toMatch(/Development preview|mock-record-|mock-key-|generateMockCode/)
+    expect(await readFile(`docs/assets/${file}`, 'utf8')).not.toMatch(/Development preview|mock-record-|mock-key-|generateMockCode|VITE_FULFILLMENT_MOCK/)
   }
 })
 
