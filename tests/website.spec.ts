@@ -129,8 +129,13 @@ test('both routes fit every required viewport and icon previews are keyboard usa
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       const overflow = await page.evaluate(() => {
         const viewport = document.documentElement.clientWidth
+        const pageOverflow = document.documentElement.scrollWidth - viewport
         return {
-          page: document.documentElement.scrollWidth - viewport,
+          page: pageOverflow,
+          sources: pageOverflow > 0 ? [...document.body.querySelectorAll('*')]
+            .filter(element => element.getBoundingClientRect().right > viewport + 0.25)
+            .slice(0, 10)
+            .map(element => ({ tag: element.tagName, class: element.getAttribute('class') })) : [],
           elements: [...document.querySelectorAll('main :is(h1, h2, h3, a, button, .hero-preview)')]
             .filter(element => element.getClientRects().length > 0)
             .filter(element => {
@@ -139,7 +144,7 @@ test('both routes fit every required viewport and icon previews are keyboard usa
             }).map(element => element.textContent?.trim()),
         }
       })
-      expect(overflow, `${route} at ${width}px`).toEqual({ page: 0, elements: [] })
+      expect(overflow, `${route} at ${width}px`).toEqual({ page: 0, sources: [], elements: [] })
       if (capture) {
         await page.locator('img[loading="lazy"]').evaluateAll(images => images.forEach(img => img.removeAttribute('loading')))
         await page.locator('img').evaluateAll(images => Promise.all(images.map(img => (img as HTMLImageElement).decode())))
