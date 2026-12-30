@@ -9,8 +9,15 @@ const trimSlash = (value: string) => value.replace(/\/+$/, '')
 export const config = {
   supabaseUrl: trimSlash((env.VITE_SUPABASE_URL as string | undefined) ?? ''),
   supabaseAnonKey: ((env.VITE_SUPABASE_ANON_KEY as string | undefined) ?? '').trim(),
-  /** Preview-only mock mode. Never enabled in a production build. */
-  mockRequested: Boolean(env.DEV) && (env.VITE_FULFILLMENT_MOCK as string | undefined) === '1',
 }
 
 export const backendConfigured = () => Boolean(config.supabaseUrl && config.supabaseAnonKey)
+
+// Live requests are opt-in for one approved HTTPS origin. GitHub Pages serves
+// public instructions, even if public catalog configuration is present there.
+export function fulfillmentConfigured(): boolean {
+  const { origin, hostname, protocol } = window.location
+  const approvedOrigin = (env.VITE_FULFILLMENT_ORIGIN as string | undefined)?.trim()
+  return backendConfigured() && protocol === 'https:' &&
+    hostname !== 'github.io' && !hostname.endsWith('.github.io') && origin === approvedOrigin
+}
